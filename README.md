@@ -1,163 +1,151 @@
 # Firebase Task Manager
 
-A Flutter task management application powered by Firebase. It allows users to manage their tasks, organize their workload, and securely access their own data through Firebase Authentication and Cloud Firestore.
+A Flutter task-management app using Firebase Authentication and Cloud Firestore. Users register with an email address, verify their email, and manage tasks associated with their authenticated account.
 
 ## Features
 
-- **Anonymous Authentication:** Users can access the application as guests.
-- **Task Management:** Create, view, edit, complete, and delete tasks.
-- **Task Priorities:** Organize tasks by High, Medium, and Low priority.
-- **Task Filtering:** Filter tasks by All, Pending, and Completed.
-- **Pagination:** Load tasks in pages to avoid fetching the entire collection at once.
-- **Real-time Updates:** Receive task updates through Firestore streams.
-- **User Profiles:** Manage user profile information.
-- **Profile Image Upload:** Firebase Storage upload implementation is included; activating this feature requires the Blaze plan and a configured Storage bucket.
-- **Email Verification:** Support for email verification.
-- **Firebase App Check:** Add an application-integrity verification layer.
-- **Crash Reporting:** Capture application crashes and errors with Firebase Crashlytics.
+### Authentication and profiles
 
-## Technology Stack
+- Email/password registration and login.
+- Registration fields for full name, username, email, and password confirmation.
+- Username uniqueness checks through the user-profile service.
+- Email verification after registration, with a verification screen before dashboard access when required.
+- Password-reset email flow.
+- Sign-out and auth-state-based routing.
+- User profile data stored separately in Firestore.
 
-| Technology | Purpose |
-|---|---|
-| Flutter | Cross-platform application development |
-| Dart | Programming language |
-| Firebase Authentication | User authentication |
-| Cloud Firestore | Cloud database |
-| Firebase Storage | Profile image storage |
-| Firebase App Check | Application verification |
-| Firebase Crashlytics | Crash monitoring |
-| Firebase Emulator Suite | Local development and testing |
-| Node.js | Firestore security rules testing |
-| Git and GitHub | Version control |
+### Task management
 
-## Security
+- Create, view, update, complete, and delete tasks.
+- High, medium, and low task priorities.
+- Filter tasks by all, pending, or completed status.
+- Firestore snapshot streams for live task updates.
+- First-page task loading and pagination using the last Firestore document as a cursor.
+- Batch deletion and a transaction-backed safe-completion operation.
 
-The application uses Firebase Authentication and Firestore Security Rules to protect user data.
+### Firebase integrations
 
-The Firestore rules enforce ownership checks so that authenticated users can access and modify only their own tasks.
+- Firebase Authentication for identity.
+- Cloud Firestore for user profiles and tasks.
+- Firebase Storage upload service for profile images (requires a configured Storage bucket and appropriate Firebase plan).
+- Firebase App Check integration.
+- Firebase Crashlytics integration.
 
-Automated security tests cover:
+## Technology
 
-- Reading an authenticated user's own task.
-- Preventing another user from reading that task.
-- Preventing unauthorized updates and deletions.
-- Preventing users from creating tasks under another user's ownership.
-- Blocking unauthenticated reads.
+- Flutter and Dart
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Storage
+- Firebase App Check
+- Firebase Crashlytics
+- Firebase Emulator Suite
+- Node.js tests for Firestore security rules
 
-## Project Structure
+## Data access and security
+
+Tasks are stored in the `tasks` collection with an `ownerId` tied to the current Firebase Auth UID. Firestore queries scope task reads to that owner, and the repository includes Firestore security rules plus automated rules tests.
+
+Review `firestore.rules` before deploying. Configure Firebase Authentication, Firestore, App Check, and Storage in your own Firebase project; never commit private service credentials or production secrets.
+
+## Project structure
 
 ```text
 lib/
-|-- models/
-|-- screens/
-|-- services/
-|-- widgets/
-|-- firebase_options.dart
-|-- main.dart
+├── models/
+├── providers/
+├── repositories/
+├── screens/
+├── services/
+├── widgets/
+└── main.dart
 
-tests/
-|-- firestore.rules.test.js
-
-android/
-firebase.json
 firestore.rules
+firebase.json
+tests/firestore.rules.test.js
 package.json
 pubspec.yaml
 ```
 
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
-- Flutter SDK
-- Dart SDK
-- Android Studio or another supported IDE
+- Flutter SDK and Dart SDK
+- Android Studio, VS Code, or another supported Flutter IDE
 - Node.js and npm
-- A Firebase project
+- A Firebase project with the required products enabled
+- FlutterFire CLI
 
-### Installation
+### Setup
 
 1. Clone the repository:
 
-```bash
-git clone https://github.com/abdulbose2020-stack/firebase_task_manager.git
-```
+   ```bash
+   git clone https://github.com/abdulbose2020-stack/firebase_task_manager.git
+   cd firebase_task_manager
+   ```
 
-2. Enter the project directory:
+2. Install Flutter dependencies:
 
-```bash
-cd firebase_task_manager
-```
+   ```bash
+   flutter pub get
+   ```
 
-3. Install Flutter dependencies:
+3. Configure the app for your own Firebase project:
 
-```bash
-flutter pub get
-```
+   ```bash
+   flutterfire configure
+   ```
 
-4. Configure your own Firebase project using FlutterFire CLI:
+4. Install the Node.js dependencies used by the Firestore rules tests:
 
-```bash
-flutterfire configure
-```
+   ```bash
+   npm install
+   ```
 
-5. Install the Node.js testing dependencies:
+5. Configure Email/Password authentication, Firestore, Storage (if using image uploads), and App Check in the Firebase console.
 
-```bash
-npm install
-```
+6. Run the app:
 
-6. Start the Firebase emulators:
+   ```bash
+   flutter run
+   ```
+
+For local security-rule testing, start the Firebase Emulator Suite in one terminal:
 
 ```bash
 firebase emulators:start
 ```
 
-7. In another terminal, run the application:
-
-```bash
-flutter run
-```
-
-**Note:** Configure Firebase Authentication, Firestore, Storage, and App Check in your own Firebase project before running the application. Use your own Firebase configuration rather than committing private credentials or debug tokens.
-
-## Running Security Tests
-
-Start the Firebase Emulator Suite, then run:
+Then run the rules tests in another terminal:
 
 ```bash
 npm test
 ```
 
-The automated tests verify the Firestore security rules using authenticated and unauthenticated test users.
+Use your own Firebase configuration and emulator settings. Do not publish debug tokens, API secrets, or private credentials.
 
-## Screenshots and Demo
+## Screenshots
 
-Screenshots and a demonstration video will be added here.
+Application screenshots will be added after capturing the current app screens. No illustrative or stock images are presented as actual application screenshots.
 
-## Known Limitations
+## Known limitations
 
-- Authentication currently supports anonymous guest access; additional sign-in methods may be added.
-- Production release configuration and deployment still require final verification.
-- App Check production enforcement must be configured and verified before release.
-- Firebase usage and billing limits depend on the selected Firebase plan and actual application usage.
+- The app depends on a configured Firebase project and network access for authentication and Firestore operations.
+- Profile image upload requires Storage configuration and a compatible Firebase billing plan.
+- Production App Check enforcement, release configuration, and deployment still require environment-specific verification.
+- Firebase usage and billing depend on the configured plan and actual usage.
 
-## Future Improvements
+## Future improvements
 
 - Additional authentication providers.
-- Push notifications for task reminders.
+- Task reminders and push notifications.
 - More advanced task organization and search.
-- Improved production monitoring and analytics.
+- Further production monitoring and release hardening.
 
 ## Author
 
 **Abdullahi Ahmad Bose**
 
-Flutter Developer | Computer and Communication Engineering Student
-
-GitHub: [abdulbose2020-stack](https://github.com/abdulbose2020-stack)
-
----
-
-Built as part of a hands-on Flutter and Firebase learning journey.
+[GitHub profile](https://github.com/abdulbose2020-stack)
