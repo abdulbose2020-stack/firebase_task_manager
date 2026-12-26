@@ -48,24 +48,17 @@ Tasks are stored in the `tasks` collection with an `ownerId` tied to the current
 
 Review `firestore.rules` before deploying. Configure Firebase Authentication, Firestore, App Check, and Storage in your own Firebase project; never commit private service credentials or production secrets.
 
-## Project structure
+## Screenshots
 
-```text
-lib/
-├── models/
-├── providers/
-├── repositories/
-├── screens/
-├── services/
-├── widgets/
-└── main.dart
+The following screenshots show the application running on an Android emulator.
 
-firestore.rules
-firebase.json
-tests/firestore.rules.test.js
-package.json
-pubspec.yaml
-```
+| Login | Task list |
+|:---:|:---:|
+| ![Login screen](01-login.png.png) | ![Task list](02-task-list.png.png) |
+
+| Additional task screen | Create task |
+|:---:|:---:|
+| ![Additional task screen](03-task-list.png.png) | ![Create task screen](04-create-task.png.png) |
 
 ## Getting started
 
@@ -125,10 +118,6 @@ npm test
 ```
 
 Use your own Firebase configuration and emulator settings. Do not publish debug tokens, API secrets, or private credentials.
-
-## Screenshots
-
-Application screenshots will be added after capturing the current app screens. No illustrative or stock images are presented as actual application screenshots.
 
 ## Known limitations
 
