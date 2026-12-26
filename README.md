@@ -54,11 +54,11 @@ The following screenshots show the application running on an Android emulator.
 
 | Login | Task list |
 |:---:|:---:|
-| ![Login screen](01-login.png.png) | ![Task list](02-task-list.png.png) |
+| ![Login screen](01-login.png) | ![Task list](02-task-list.png) |
 
 | Additional task screen | Create task |
 |:---:|:---:|
-| ![Additional task screen](03-task-list.png.png) | ![Create task screen](04-create-task.png.png) |
+| ![Additional task screen](03-task-list.png) | ![Create task screen](04-create-task.png) |
 
 ## Getting started
 
